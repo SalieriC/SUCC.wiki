@@ -39,6 +39,7 @@ This is why SUCC adds its own function to be used by developers which covers bot
 - `overlay` (boolean) is also optional. If passed true, the condition will be added as an overlay (displaying a big icon instead of a small one.)
 - `additionalData` is optional as well. It's an object holding all sorts of information to be processed by other functions in SWADE. In order for the functions to work properly, the object must be built correctly and carefully. See the section "Additional Data" for detailed information on how to build it for your purposes.  
 The function returns the AE for further use.  
+Also, if you pass the boolean as `true`, the condition will be renewed if it already is active. This means that the start turn on the effect is updated to the current round of combat. This is useful for example if a Wild Attack is performed on two consecutive turns. Previously Vulnerable would've ended on the second turn and needed to be activated once again, now SUCC can just renew the condition.  
 
 ## Toggle Conditions
 This is closer to the way FVTT core works but doesn't need the full effect to be passed.  
