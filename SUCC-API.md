@@ -166,4 +166,5 @@ In addition to any other flags already present.
 
 ## The Force property
 You can pass the force property as shown above. It is optional and if not present or set to false, SUCC will not set up the effect on the actor but instead renew its duration on the actor. If force is set to true however, SUCC will apply it as a regular effect on the actor. This is very useful for the (de-)buffs Smite, Protection, Boost and Lower Trait which may stack or can be applied multiple times with various effects. Without it those buffs can only be applied a single time.  
-**Warning:** The force property is only available in the `apply_status` function as it makes no sense in the `toggle_status` function.
+Applying an effect this way will ignore the overlay as overlays can only be conditions and only one overlay can be applied to a token.    
+**Warning:** The force property is only available in the `apply_status` function as it makes no sense in the `toggle_status` function.  
