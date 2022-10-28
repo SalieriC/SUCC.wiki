@@ -89,7 +89,8 @@ const smiteData = {
         weapon: weaponItem,             //Safest way is to pass the weapon item itself but you can pass a string which SUCC will just assume to be the name (i.e. "Bow"). SUCC will not check if that item exists!
         duration: 5,                    //A number specifying the duration of the effect. It defaults to 5.
         icon: false                     //A string type file path to change the icon of the Active Effect. Will use the default icon if 'false'.
-    }
+    },
+    force: true                         //This will add the effect even if the condition is already present on the target actor.
 }
 ```
 
@@ -102,7 +103,8 @@ const protectionData = {
         type: "armor",                  //This can also be "toughness". It defines to which the bonus is applied to.
         duration: 5,                    //A number specifying the duration of the effect. It defaults to 5.
         icon: false                     //A string type file path to change the icon of the Active Effect. Will use the default icon if 'false'.
-    }
+    },
+    force: true                         //This will add the effect even if the condition is already present on the target actor.
 }
 ```
 
@@ -115,7 +117,8 @@ const boostLowerData = {
         trait: skillItem,               //It's the safest to pass the skills' item directly but you can pass a string and the builder will search for that. For Attributes this is the only way to pass it.
         duration: 5,                    //A number specifying the duration of the effect. It defaults to 5.
         icon: false                     //A string type file path to change the icon of the Active Effect. Will use the default icon if 'false'.
-    }
+    },
+    force: true                         //This will add the effect even if the condition is already present on the target actor.
 }
 ```
 
@@ -129,7 +132,8 @@ const protectionData = {
         duration: 5,
         icon: false,
         additionalChanges: [{ key: `@Skill{Spellcasting}[data.die.modifier]`, mode: 2, priority: undefined, value: -1 }]
-    }
+    },
+    force: false
 }
 ```
 There is no harm in not passing additionalChanges. If you don't need them it's best to ignore them and to take the other examples above. If you do need them, they can be incredibly powerful if you build them properly.
@@ -148,7 +152,8 @@ const protectionData = {
                 foo: bar
             }
         }
-    }
+    },
+    force: false
 }
 ```
 SUCC will (in this example) incorporate the flags from `protectionData.protection.flags` onwards. So in this case your effect would get the following flags added:
@@ -158,3 +163,7 @@ world: {
 }
 ```
 In addition to any other flags already present.
+
+## The Force property
+You can pass the force property as shown above. It is optional and if not present or set to false, SUCC will not set up the effect on the actor but instead renew its duration on the actor. If force is set to true however, SUCC will apply it as a regular effect on the actor. This is very useful for the (de-)buffs Smite, Protection, Boost and Lower Trait which may stack or can be applied multiple times with various effects. Without it those buffs can only be applied a single time.  
+**Warning:** The force property is only available in the `apply_status` function as it makes no sense in the `toggle_status` function.
