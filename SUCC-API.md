@@ -1,3 +1,5 @@
+**This documentation is outdated and needs to be updated. Please refer to https://github.com/SalieriC/SUCC/blob/main/succ/API.md in the meantime.**
+
 This provides an overview of the functionality SUCC offers for module and macro developers. Note that SUCC is still in early development and so this is subject to change as well. We'll try to keep deprecations and critical changes to a bare minimum but cannot rule them out completely at this point.
 
 # Exposed Functions
